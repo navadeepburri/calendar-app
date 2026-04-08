@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9e8f4"/>
+      <stop offset="100%" stop-color="#7394b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="930" cy="165" r="74" fill="#fff7cf" opacity=".84"/>
+  <path d="M0 590C160 540 280 540 430 590s300 60 440 20 180-35 330 10V800H0Z" fill="#f9fbff"/>
+  <path d="M180 450 230 530 130 530Z" fill="#8aae62"/>
+  <path d="M260 400 330 520 190 520Z" fill="#6c9250"/>
+  <text x="84" y="118" fill="#ffffff" font-size="58" font-family="Georgia, serif">December</text>
+</svg>

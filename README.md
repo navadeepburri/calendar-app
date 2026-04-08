@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interactive Wall Calendar
 
-## Getting Started
+A Next.js 16 wall calendar that recreates the original single-file HTML design in a component-based app-router setup.
 
-First, run the development server:
+## Setup
+
+This project is already bootstrapped with `create-next-app` and uses:
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS v4 imported globally
+- A client component at `components/WallCalendar.jsx`
+- Scoped styles in `components/WallCalendar.module.css`
+
+Run it locally with:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/page.tsx` renders the calendar
+- `components/WallCalendar.jsx` contains the interactive calendar logic
+- `components/WallCalendar.module.css` keeps the visual treatment close to the original HTML/CSS
+- `components/holidayMap.json` provides static holiday markers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Key Implementation Decisions
 
-## Learn More
+### Date range state
 
-To learn more about Next.js, take a look at the following resources:
+The calendar uses a two-click model:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. First click sets `rangeStart`
+2. Second click sets `rangeEnd`
+3. A third click resets the selection flow and starts a brand-new range
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If the user clicks an earlier end date than the start date, the range is normalized before rendering and note-key generation.
 
-## Deploy on Vercel
+### Notes persistence
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Notes are stored in `localStorage` under the `wall_calendar_notes` object.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Month-level notes use `YYYY-MM`
+- Completed range notes use `YYYY-MM-DD_YYYY-MM-DD`
+
+That means a plain month note can coexist with a note for a specific selected date range.
+
+### Hero images
+
+The hero image uses Unsplash Source with one seasonal keyword set per month:
+
+```txt
+https://source.unsplash.com/featured/?keyword
+```
+
+The component builds a month-specific URL from the current month name plus a matching seasonal theme string. If the remote image fails, the calendar falls back to the gradient hero background.
+
+### Responsive layout
+
+The layout preserves the original split-card design on larger screens, then collapses naturally on smaller widths.
+
+The notes and grid section uses CSS Grid with:
+
+```css
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+```
+
+This gives the desktop-to-mobile transition without maintaining separate layout codepaths.
+
+## Bonus Features Included
+
+- Animated page-flip transition between months using CSS `perspective` and `rotateY`
+- Today highlight with a dot indicator
+- Holiday markers driven by a static JSON map
+- Print stylesheet for a cleaner hard-copy version
+- Hover preview while selecting a range
+- Range-specific notes when a full selection is active
+
+## Notes
+
+The calendar is intentionally implemented as a client component because it relies on:
+
+- React state and event handlers
+- `localStorage`
+- interactive date-range previews
+- image fallback behavior in the browser

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8c6b5"/>
+      <stop offset="100%" stop-color="#787257"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <path d="M0 600C160 570 300 560 470 600s290 45 430-5 170-45 300 10V800H0Z" fill="#ede8dc"/>
+  <circle cx="945" cy="155" r="70" fill="#f5ead5" opacity=".82"/>
+  <text x="84" y="118" fill="#ffffff" font-size="58" font-family="Georgia, serif">November</text>
+</svg>

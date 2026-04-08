@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8ed3f1"/>
+      <stop offset="100%" stop-color="#1c6f96"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="930" cy="150" r="84" fill="#ffe89a"/>
+  <path d="M0 610C170 570 310 560 480 600s270 50 420 10 190-50 300 10V800H0Z" fill="#f7e2b5"/>
+  <path d="M0 650C190 620 340 640 500 670s290 20 420-10 170-25 280 0V800H0Z" fill="#4fb5d6"/>
+  <text x="84" y="118" fill="#ffffff" font-size="58" font-family="Georgia, serif">July</text>
+</svg>
